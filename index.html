@@ -4,24 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fichaqui — Control de asistencia simple</title>
-  <meta name="description" content="Fichaqui: control de asistencia con geolocalización, QR, turnos, horas extras, licencias y reportes. Simple para empleados, potente para el equipo." />
+  <meta name="description" content="Fichaqui: control de asistencia con geolocalización, QR, turnos, horas extras, licencias y reportes. Simple para empleados, potente para el equipo. Solicita una demo." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --surface: #FFFFFF;
-      --surface-muted: #F5F6F8;
-      --border-subtle: #E7E9EE;
-      --brand: #2563EB;
-      --brand-dark: #1D4ED8;
-      --brand-soft: #EFF3FF;
-      --success: #16A34A;
-      --success-soft: #EAF8EF;
-      --danger: #DC2626;
-      --danger-soft: #FDEEEE;
-      --ink: #10151F;
-      --ink-soft: #5B6472;
+      --bg: #0B0F19;
+      --bg-soft: #101623;
+      --surface: #141B2B;
+      --surface-muted: #1A2336;
+      --border-subtle: #232E44;
+      --brand: #3B82F6;
+      --brand-bright: #60A5FA;
+      --brand-soft: rgba(59, 130, 246, 0.14);
+      --success: #22C55E;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --amber: #F59E0B;
+      --ink: #EAF0FA;
+      --ink-soft: #98A2B3;
       --display: "Manrope", "Inter", system-ui, sans-serif;
       --body: "Inter", system-ui, sans-serif;
     }
@@ -32,90 +35,95 @@
 
     body {
       font-family: var(--body);
-      background: var(--surface-muted);
+      background: var(--bg);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
-      line-height: 1.5;
+      line-height: 1.55;
+      overflow-x: hidden;
     }
 
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
     /* Navegación */
     nav {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(255,255,255,0.85);
-      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(11, 15, 25, 0.82);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
     }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
     .logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; }
-    .logo-mark { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff; }
+    .logo-mark { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-bright)); color: #fff; box-shadow: 0 6px 18px -6px rgba(59,130,246,0.6); }
     .nav-links { display: flex; align-items: center; gap: 26px; }
-    .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:not(.btn) { color: var(--ink-soft); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+    .nav-links a:not(.btn):hover { color: var(--ink); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border-radius: 12px; font-weight: 600; font-family: var(--body);
       text-decoration: none; transition: all .2s; cursor: pointer; border: none;
     }
-    .btn-primary { background: var(--brand); color: #fff; padding: 11px 20px; font-size: 15px; }
-    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-primary { background: linear-gradient(135deg, var(--brand), var(--brand-bright)); color: #fff; padding: 11px 20px; font-size: 15px; box-shadow: 0 8px 22px -8px rgba(59,130,246,0.65); }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-outline { border: 1px solid var(--border-subtle); color: var(--ink); padding: 11px 20px; font-size: 15px; background: var(--surface); }
-    .btn-outline:hover { background: var(--surface-muted); }
-    .btn-lg { padding: 15px 28px; font-size: 16px; border-radius: 14px; }
+    .btn-outline:hover { background: var(--surface-muted); border-color: #33405A; }
+    .btn-lg { padding: 16px 30px; font-size: 16px; border-radius: 14px; }
     .menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 8px; color: var(--ink); }
 
     /* Hero */
-    .hero { padding: 84px 0 70px; background: linear-gradient(180deg, var(--brand-soft) 0%, var(--surface-muted) 100%); }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+    .hero { padding: 96px 0 84px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(700px 380px at 8% 0%, rgba(59,130,246,0.22), transparent 60%),
+        radial-gradient(620px 340px at 95% 12%, rgba(59,130,246,0.12), transparent 60%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 56px; align-items: center; position: relative; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--surface); border: 1px solid var(--border-subtle);
-      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--brand);
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--brand-bright);
     }
     .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); animation: pulse 2s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-    .hero h1 { font-family: var(--display); font-size: 52px; line-height: 1.08; font-weight: 800; margin: 20px 0 18px; letter-spacing: -0.02em; }
-    .hero h1 span { color: var(--brand); }
-    .hero p.sub { font-size: 18px; color: var(--ink-soft); max-width: 520px; margin-bottom: 30px; }
+    .hero h1 { font-family: var(--display); font-size: 54px; line-height: 1.06; font-weight: 800; margin: 20px 0 18px; letter-spacing: -0.02em; }
+    .hero h1 span { background: linear-gradient(120deg, var(--brand-bright), var(--brand)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.sub { font-size: 18px; color: var(--ink-soft); max-width: 530px; margin-bottom: 30px; }
     .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
-    .hero-note { margin-top: 18px; font-size: 13px; color: var(--ink-soft); }
-    .hero-note strong { color: var(--success); }
+    .hero-micro { margin-top: 16px; font-size: 13px; color: var(--ink-soft); }
+    .hero-micro strong { color: var(--success); font-weight: 600; }
 
-    /* Mock de tarjeta de fichaje */
-    .mock-wrap { position: relative; }
-    .mock {
+    /* Stats */
+    .stats { display: flex; gap: 34px; margin-top: 44px; flex-wrap: wrap; }
+    .stat .num { font-family: var(--display); font-size: 26px; font-weight: 800; color: var(--ink); }
+    .stat .num em { font-style: normal; color: var(--brand-bright); }
+    .stat .lbl { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+
+    /* Frame de screenshot en hero */
+    .hero-shot { position: relative; }
+    .shot-frame {
+      border: 1px solid var(--border-subtle); border-radius: 22px; overflow: hidden;
+      background: var(--surface); box-shadow: 0 40px 90px -30px rgba(0,0,0,0.75), 0 0 0 1px rgba(59,130,246,0.12);
+    }
+    .shot-frame img { display: block; width: 100%; height: auto; }
+    .shot-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); background: var(--surface-muted); }
+    .shot-bar i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .shot-bar i:nth-child(1) { background: #F87171; }
+    .shot-bar i:nth-child(2) { background: #FBBF24; }
+    .shot-bar i:nth-child(3) { background: #34D399; }
+    .shot-bar span { margin-left: 10px; font-size: 12px; color: var(--ink-soft); font-family: var(--display); }
+    .glow-chip {
+      position: absolute; display: flex; align-items: center; gap: 8px;
       background: var(--surface); border: 1px solid var(--border-subtle);
-      border-radius: 24px; padding: 28px; box-shadow: 0 24px 60px -20px rgba(16,21,31,0.18);
-      max-width: 380px; margin-left: auto;
-    }
-    .mock-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-    .mock-top .t { font-family: var(--display); font-weight: 700; }
-    .mock-time { font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--brand); }
-    .mock-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); font-size: 14px; }
-    .mock-row .k { color: var(--ink-soft); }
-    .mock-row .v { font-weight: 600; }
-    .mock-chip { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
-    .chip-late { background: var(--danger-soft); color: var(--danger); }
-    .chip-ok { background: var(--success-soft); color: var(--success); }
-    .chip-extra { background: #FEF3C7; color: #B45309; }
-    .mock-btn {
-      margin-top: 20px; width: 100%; text-align: center; background: var(--brand);
-      color: #fff; border-radius: 14px; padding: 15px; font-weight: 700; font-size: 15px;
-    }
-    .float-chip {
-      position: absolute; background: var(--surface); border: 1px solid var(--border-subtle);
       border-radius: 14px; padding: 10px 14px; font-size: 13px; font-weight: 600;
-      box-shadow: 0 12px 30px -12px rgba(16,21,31,0.25); display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 16px 40px -16px rgba(0,0,0,0.7); color: var(--ink);
     }
-    .float-chip.qr { top: 8px; left: -30px; }
-    .float-chip.bell { bottom: 26px; right: -26px; color: var(--brand); }
-    .float-chip.extra { bottom: -16px; left: 4px; color: #B45309; }
+    .glow-chip.qr { top: 26px; left: -28px; }
+    .glow-chip.bell { bottom: 30px; right: -24px; color: var(--brand-bright); }
 
     /* Secciones genéricas */
-    section.block { padding: 84px 0; }
-    .section-head { max-width: 640px; margin: 0 auto 54px; text-align: center; }
-    .section-eyebrow { color: var(--brand); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+    section.block { padding: 88px 0; }
+    .section-head { max-width: 680px; margin: 0 auto 54px; text-align: center; }
+    .section-eyebrow { color: var(--brand-bright); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; }
     .section-head h2 { font-family: var(--display); font-size: 38px; font-weight: 800; margin: 12px 0 12px; letter-spacing: -0.02em; }
     .section-head p { color: var(--ink-soft); font-size: 16px; }
 
@@ -125,66 +133,103 @@
       background: var(--surface); border: 1px solid var(--border-subtle);
       border-radius: 20px; padding: 26px; transition: all .25s;
     }
-    .feature:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(16,21,31,0.16); }
-    .feature .icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 13px; background: var(--brand-soft); color: var(--brand); margin-bottom: 16px; }
+    .feature:hover { transform: translateY(-4px); border-color: #33405A; box-shadow: 0 22px 50px -26px rgba(0,0,0,0.8); }
+    .feature .icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 13px; background: var(--brand-soft); color: var(--brand-bright); margin-bottom: 16px; }
     .feature h3 { font-family: var(--display); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
     .feature p { font-size: 14px; color: var(--ink-soft); }
-    .feature .tag { display: inline-block; margin-top: 14px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); }
+    .feature .tag { display: inline-block; margin-top: 14px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-bright); }
+
+    /* Galería de pantallas */
+    .gallery-wrap { background: var(--bg-soft); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .g-item { border: 1px solid var(--border-subtle); border-radius: 18px; overflow: hidden; background: var(--surface); transition: all .25s; cursor: zoom-in; }
+    .g-item:hover { border-color: #33405A; transform: translateY(-4px); box-shadow: 0 24px 60px -30px rgba(0,0,0,0.85); }
+    .g-item img { display: block; width: 100%; height: auto; }
+    .g-item .cap { padding: 16px 18px; }
+    .g-item .cap h3 { font-family: var(--display); font-size: 16px; font-weight: 700; }
+    .g-item .cap p { font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
 
     /* Cómo funciona */
-    .how { background: var(--surface); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .how .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
     .step { position: relative; padding: 8px 0 0; }
     .step .num {
-      width: 40px; height: 40px; border-radius: 12px; background: var(--ink); color: #fff;
+      width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--brand), var(--brand-bright)); color: #fff;
       display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 800; margin-bottom: 18px;
+      box-shadow: 0 8px 20px -8px rgba(59,130,246,0.7);
     }
     .step h3 { font-family: var(--display); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
     .step p { font-size: 14px; color: var(--ink-soft); }
 
     /* FAQ */
-    .faq { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     .faq-item { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 16px; overflow: hidden; }
     .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; background: none; border: none; cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--ink); text-align: left; }
-    .faq-q .chev { transition: transform .2s; color: var(--brand); }
+    .faq-q .chev { transition: transform .2s; color: var(--brand-bright); }
     .faq-item.open .chev { transform: rotate(180deg); }
     .faq-a { max-height: 0; overflow: hidden; transition: max-height .25s ease; }
     .faq-a p { padding: 0 22px 20px; font-size: 15px; color: var(--ink-soft); }
 
+    /* Contacto */
+    .contact-card {
+      max-width: 620px; margin: 0 auto; text-align: center;
+      background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 24px;
+      padding: 44px 40px; box-shadow: 0 30px 80px -40px rgba(0,0,0,0.8);
+    }
+    .contact-card h3 { font-family: var(--display); font-size: 22px; font-weight: 800; }
+    .contact-card p { color: var(--ink-soft); font-size: 15px; margin: 10px 0 26px; }
+    .contact-mail { font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--brand-bright); text-decoration: none; border-bottom: 1px dashed #33405A; padding-bottom: 2px; }
+    .contact-mail:hover { color: var(--brand); }
+
     /* CTA final */
-    .cta { padding: 90px 0; background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%); color: #fff; text-align: center; }
-    .cta h2 { font-family: var(--display); font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
-    .cta p { font-size: 17px; opacity: 0.9; margin: 14px auto 32px; max-width: 520px; }
-    .btn-white { background: #fff; color: var(--brand-dark); }
-    .btn-white:hover { background: var(--brand-soft); }
+    .cta { padding: 96px 0; position: relative; overflow: hidden; text-align: center; }
+    .cta::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(760px 360px at 50% 0%, rgba(59,130,246,0.25), transparent 65%);
+    }
+    .cta h2 { font-family: var(--display); font-size: 42px; font-weight: 800; letter-spacing: -0.02em; position: relative; }
+    .cta p { font-size: 17px; color: var(--ink-soft); margin: 14px auto 32px; max-width: 540px; position: relative; }
+    .cta .btn { position: relative; }
+    .cta .micro { margin-top: 16px; font-size: 13px; color: var(--ink-soft); position: relative; }
 
     /* Footer */
-    footer { background: var(--ink); color: #9AA3B2; padding: 40px 0; }
+    footer { background: #070A12; border-top: 1px solid var(--border-subtle); color: var(--ink-soft); padding: 40px 0; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .footer-inner .logo { color: #fff; }
+    .footer-inner .logo { color: var(--ink); }
     .footer-links { display: flex; gap: 20px; }
-    .footer-links a { color: #9AA3B2; text-decoration: none; font-size: 14px; }
-    .footer-links a:hover { color: #fff; }
+    .footer-links a { color: var(--ink-soft); text-decoration: none; font-size: 14px; }
+    .footer-links a:hover { color: var(--ink); }
     .footer-copy { font-size: 13px; }
 
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none;
+      align-items: center; justify-content: center;
+      background: rgba(4, 7, 14, 0.92); padding: 40px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 14px; box-shadow: 0 40px 120px -30px rgba(0,0,0,0.9); }
+    .lightbox .lb-cap { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; font-size: 14px; color: var(--ink-soft); }
+
     /* Responsive */
-    @media (max-width: 920px) {
-      .hero { padding: 56px 0 56px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+    @media (max-width: 960px) {
+      .hero { padding: 56px 0 64px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
       .hero h1 { font-size: 40px; }
-      .mock-wrap { max-width: 380px; margin: 0 auto; }
+      .hero-shot { max-width: 520px; margin: 0 auto; }
+      .glow-chip.qr { left: -4px; }
+      .glow-chip.bell { right: -4px; }
       .features { grid-template-columns: 1fr 1fr; }
-      .steps { grid-template-columns: 1fr; }
-      .float-chip.qr { left: -6px; }
-      .float-chip.bell { right: -6px; }
+      .gallery { grid-template-columns: 1fr; }
+      .how .steps { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .nav-links { position: fixed; top: 68px; left: 0; right: 0; background: var(--surface); flex-direction: column; padding: 20px 24px; gap: 18px; border-bottom: 1px solid var(--border-subtle); transform: translateY(-120%); transition: transform .25s; }
+      .nav-links { position: fixed; top: 68px; left: 0; right: 0; background: var(--bg); flex-direction: column; padding: 20px 24px; gap: 18px; border-bottom: 1px solid var(--border-subtle); transform: translateY(-120%); transition: transform .25s; }
       .nav-links.open { transform: translateY(0); }
       .menu-btn { display: block; }
       .features { grid-template-columns: 1fr; }
       .section-head h2 { font-size: 30px; }
       .cta h2 { font-size: 32px; }
+      .stats { gap: 22px; }
     }
   </style>
 </head>
@@ -201,9 +246,9 @@
 
       <div class="nav-links" id="navLinks">
         <a href="#funciones">Funciones</a>
-        <a href="#como-funciona">Cómo funciona</a>
-        <a href="#faq">Preguntas</a>
-        <a class="btn btn-primary" href="https://fichaqui-six.vercel.app" target="_blank" rel="noopener">Ingresar</a>
+        <a href="#pantallas">Pantallas</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="btn btn-primary" href="mailto:joa2j8@gmail.com?subject=Quiero%20una%20demo%20de%20Fichaqui">Solicitar demo</a>
       </div>
 
       <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">
@@ -216,30 +261,28 @@
     <div class="container hero-grid">
       <div>
         <span class="badge"><span class="badge-dot"></span> Control de asistencia para equipos</span>
-        <h1>Fichá en un toque,<br />sin papeleos <span>ni excusas.</span></h1>
-        <p class="sub">Registros con geolocalización, fichaje con QR o PIN, turnos, horas extras y licencias. Simple para tu equipo, con reportes claros para vos.</p>
+        <h1>Fichá en un toque,<br />sin planillas <span>ni discusiones.</span></h1>
+        <p class="sub">Registros con geolocalización, fichaje con QR o PIN, turnos, horas extras y licencias. Simple para tu equipo, con alertas y reportes claros para vos.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="https://fichaqui-six.vercel.app" target="_blank" rel="noopener">Probar gratis</a>
-          <a class="btn btn-outline btn-lg" href="#funciones">Ver funciones</a>
+          <a class="btn btn-primary btn-lg" href="mailto:joa2j8@gmail.com?subject=Quiero%20una%20demo%20de%20Fichaqui">Solicitar una demo</a>
+          <a class="btn btn-outline btn-lg" href="#pantallas">Ver pantallas</a>
         </div>
-        <p class="hero-note">Sin GPS a mano? <strong>También fichás con QR o código + PIN.</strong></p>
+        <p class="hero-micro">Respondemos en menos de 24 h · Sin costo ni compromiso · <strong>Demo personalizada</strong> con tus datos</p>
+
+        <div class="stats">
+          <div class="stat"><div class="num">9 <em>módulos</em></div><div class="lbl">incluidos desde el día uno</div></div>
+          <div class="stat"><div class="num">&lt;5 <em>seg</em></div><div class="lbl">para fichar entrada o salida</div></div>
+          <div class="stat"><div class="num">24/7 <em>alertas</em></div><div class="lbl">tardanzas y horas extra en vivo</div></div>
+        </div>
       </div>
 
-      <div class="mock-wrap">
-        <div class="mock">
-          <div class="mock-top">
-            <span class="t">Tu jornada</span>
-            <span class="mock-time">09:32</span>
-          </div>
-          <div class="mock-row"><span class="k">Entrada</span><span class="v">08:47 · Centro</span></div>
-          <div class="mock-row"><span class="k">Estado</span><span class="chip chip-late">Llegó tarde · 0 min</span></div>
-          <div class="mock-row"><span class="k">Salida</span><span class="v">—</span></div>
-          <div class="mock-row"><span class="k">Horas extra</span><span class="chip chip-extra">+1.25 h</span></div>
-          <div class="mock-btn">Fichar salida</div>
+      <div class="hero-shot">
+        <div class="shot-frame">
+          <div class="shot-bar"><i></i><i></i><i></i><span>Panel de control</span></div>
+          <img src="img/admin-dashboard.png" alt="Panel de control de asistencia de Fichaqui" />
         </div>
-        <div class="float-chip qr">📱 QR + PIN</div>
-        <div class="float-chip bell">🔔 Alerta al admin</div>
-        <div class="float-chip extra">⏱️ Horas extra</div>
+        <div class="glow-chip qr">📱 QR + PIN por sucursal</div>
+        <div class="glow-chip bell">🔔 Alertas en tiempo real</div>
       </div>
     </div>
   </header>
@@ -270,7 +313,7 @@
         <div class="feature">
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
           <h3>Turnos y jornadas</h3>
-          <p>Armá turnos reutilizables (mañana, tarde, noche) o poné un horario personalizado a cada empleado.</p>
+          <p>Armá turnos reutilizables (mañana, tarde, noche) o asigná un horario personalizado a cada empleado.</p>
           <span class="tag">Turnos</span>
         </div>
 
@@ -319,6 +362,55 @@
     </div>
   </section>
 
+  <section class="block gallery-wrap" id="pantallas">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Así se ve</span>
+        <h2>Pantallas reales de la app</h2>
+        <p>Todo lo que ves está funcionando. Tocá cualquier pantalla para verla en grande.</p>
+      </div>
+
+      <div class="gallery">
+        <div class="g-item" data-cap="Panel de administración: resumen del día, métricas y fichadas">
+          <img src="img/admin-dashboard.png" alt="Panel de administración de Fichaqui" />
+          <div class="cap"><h3>Panel de control</h3><p>Resumen del día, personas en curso, tardanzas y ausentes de un vistazo.</p></div>
+        </div>
+        <div class="g-item" data-cap="Novedades: alertas en tiempo real para el admin">
+          <img src="img/admin-novedades.png" alt="Alertas de novedades en tiempo real" />
+          <div class="cap"><h3>Alertas en vivo</h3><p>Tardanzas, horas extra y licencias nuevas llegan al instante a la campana.</p></div>
+        </div>
+        <div class="g-item" data-cap="Gestión de empleados con sucursal, turno y PIN">
+          <img src="img/admin-empleados.png" alt="Gestión de empleados" />
+          <div class="cap"><h3>Empleados</h3><p>Alta con sucursal, turno y PIN personal para cada integrante del equipo.</p></div>
+        </div>
+        <div class="g-item" data-cap="Sucursales con QR y radio de geofencing">
+          <img src="img/admin-sucursales.png" alt="Sucursales con QR y geofencing" />
+          <div class="cap"><h3>Sucursales</h3><p>Ubicación, radio permitido y QR propio de fichaje por cada sucursal.</p></div>
+        </div>
+        <div class="g-item" data-cap="Turnos configurables">
+          <img src="img/admin-turnos.png" alt="Turnos de trabajo" />
+          <div class="cap"><h3>Turnos</h3><p>Mañana, tarde o noche: definí jornadas reutilizables para tu equipo.</p></div>
+        </div>
+        <div class="g-item" data-cap="Licencias por aprobar">
+          <img src="img/admin-licencias.png" alt="Aprobación de licencias" />
+          <div class="cap"><h3>Licencias</h3><p>Las solicitudes llegan con estado, fechas y motivo. Aprobás o rechazás en un clic.</p></div>
+        </div>
+        <div class="g-item" data-cap="Vista del empleado: su jornada de hoy">
+          <img src="img/empleado-dashboard.png" alt="Dashboard del empleado" />
+          <div class="cap"><h3>El lado del empleado</h3><p>Su jornada en curso, hora actual e historial de fichadas siempre a mano.</p></div>
+        </div>
+        <div class="g-item" data-cap="Fichaje con observación y QR + PIN">
+          <img src="img/empleado-fichaje.png" alt="Modal de fichaje con QR y PIN" />
+          <div class="cap"><h3>Fichar sin GPS</h3><p>Escaneá el QR de la sucursal o ingresá código + PIN, con observación opcional.</p></div>
+        </div>
+        <div class="g-item" data-cap="Solicitud de licencia desde la app del empleado">
+          <img src="img/empleado-licencias.png" alt="Solicitud de licencia del empleado" />
+          <div class="cap"><h3>Pedir licencia</h3><p>Desde el celular, con tipo, fechas y motivo. Sin mails ni papeles.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block how" id="como-funciona">
     <div class="container">
       <div class="section-head">
@@ -346,7 +438,7 @@
     </div>
   </section>
 
-  <section class="block" id="faq">
+  <section class="block" id="preguntas">
     <div class="container">
       <div class="section-head">
         <span class="section-eyebrow">Preguntas frecuentes</span>
@@ -364,7 +456,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-q">¿Cómo se calculan las horas extras? <span class="chev">▾</span></button>
-          <div class="faq-a"><p>Automaticamente: si la salida pasa del horario del turno, se registran las horas extra y salta una alerta al admin. Aparecen también en el reporte CSV.</p></div>
+          <div class="faq-a"><p>Automáticamente: si la salida pasa del horario del turno, se registran las horas extra y salta una alerta al admin. Aparecen también en el reporte CSV.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q">¿Cómo me entero de las tardanzas? <span class="chev">▾</span></button>
@@ -374,6 +466,23 @@
           <button class="faq-q">¿Y quién está trabajando ahora mismo? <span class="chev">▾</span></button>
           <div class="faq-a"><p>El panel del admin muestra en vivo quién está en curso, quién llegó tarde y quién está ausente hoy, con actualización automática.</p></div>
         </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Cómo los contacto? <span class="chev">▾</span></button>
+          <div class="faq-a"><p>Escribinos a <a class="contact-mail" href="mailto:joa2j8@gmail.com">joa2j8@gmail.com</a> y te respondemos en menos de 24 h. Te mostramos una demo con los datos de tu empresa, sin compromiso.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contacto">
+    <div class="container">
+      <div class="contact-card">
+        <h3>¿Querés ver Fichaqui con tu propio equipo?</h3>
+        <p>Te preparamos una demo personalizada y respondemos cualquier duda. Sin costo ni compromiso.</p>
+        <a class="contact-mail" href="mailto:joa2j8@gmail.com?subject=Quiero%20una%20demo%20de%20Fichaqui">joa2j8@gmail.com</a>
+        <div class="mt-6" style="margin-top: 26px;">
+          <a class="btn btn-primary btn-lg" href="mailto:joa2j8@gmail.com?subject=Quiero%20una%20demo%20de%20Fichaqui">Solicitar una demo</a>
+        </div>
       </div>
     </div>
   </section>
@@ -381,8 +490,9 @@
   <section class="cta">
     <div class="container">
       <h2>¿Listo para dejar las planillas?</h2>
-      <p>Probá Fichaqui ahora y empezá a controlar la asistencia de tu equipo en minutos.</p>
-      <a class="btn btn-primary btn-lg btn-white" href="https://fichaqui-six.vercel.app" target="_blank" rel="noopener">Ir a Fichaqui</a>
+      <p>Contanos qué necesita tu equipo y armamos una demo en minutos.</p>
+      <a class="btn btn-primary btn-lg" href="mailto:joa2j8@gmail.com?subject=Quiero%20una%20demo%20de%20Fichaqui">Solicitar una demo</a>
+      <p class="micro">Respondemos en menos de 24 h · Sin costo ni compromiso</p>
     </div>
   </section>
 
@@ -396,18 +506,27 @@
       </a>
       <div class="footer-links">
         <a href="#funciones">Funciones</a>
-        <a href="#como-funciona">Cómo funciona</a>
-        <a href="#faq">Preguntas</a>
-        <a href="https://fichaqui-six.vercel.app" target="_blank" rel="noopener">Ingresar</a>
+        <a href="#pantallas">Pantallas</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="mailto:joa2j8@gmail.com">Contacto</a>
       </div>
-      <p class="footer-copy">© 2026 Fichaqui · Control de asistencia</p>
+      <p class="footer-copy">© 2026 Fichaqui · Control de asistencia · <a href="mailto:joa2j8@gmail.com" style="color:inherit;">joa2j8@gmail.com</a></p>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lb-cap" id="lightboxCap"></div>
+  </div>
 
   <script>
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
     menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    navLinks.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
 
     document.querySelectorAll('.faq-item').forEach((item) => {
       const q = item.querySelector('.faq-q');
@@ -418,8 +537,28 @@
       });
     });
 
-    navLinks.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCap = document.getElementById('lightboxCap');
+    document.querySelectorAll('.g-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCap.textContent = item.dataset.cap || '';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
     });
   </script>
 </body>
